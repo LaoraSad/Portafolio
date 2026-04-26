@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio — Luisa De la Rosa</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-logo">
+      <span class="logo-inicial">L</span>
+      <span class="logo-nombre">Luisa De la Rosa</span>
+    </div>
+
+    <!-- Botón  — solo visible en móvil -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <nav class="nav" id="mainNav">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#contacto">Contacto</a>
+      <a href="mascotas.html" class="nav-mascotas">🐾 Mascotas</a>
+    </nav>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="hero-contenido">
+      <p class="hero-saludo">¡Hola, soy</p>
+      <h1 class="hero-nombre">Luisa De la Rosa</h1>
+      <!-- Párrafo con ID para que JS pueda cambiarlo -->
+      <p class="hero-rol" id="hero-rol">Developer in training</p>
+      <div class="hero-botones">
+        <a href="#contacto" class="btn-primario">Contáctame</a>
+        <!-- Botón JS: muestra/oculta un mensaje de bienvenida  -->
+        <button class="btn-secundario" id="btnBienvenida">👋 Salúdame</button>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-circulo">LD</div>
+    </div>
+  </section>
+
+  <!-- Mensaje de bienvenida oculto — JS lo muestra  -->
+  <div class="bienvenida-msg" id="bienvenidaMsg" aria-live="polite">
+    <span>🎉 ¡Bienvenido/a a mi portafolio! Me alegra que estés aquí. Explora mis proyectos y no dudes en contactarme.</span>
+    <button class="bienvenida-close" id="cerrarBienvenida" aria-label="Cerrar">✕</button>
+  </div>
+
+  <!-- ========== SOBRE MÍ ========== -->
+  <section id="sobre-mi" class="seccion seccion-clara">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Sobre mí</h2>
+      <!-- Párrafo con ID para el botón de cambio de texto  -->
+      <p class="seccion-texto" id="texto-sobre-mi">
+        Soy estudiante de Desarrollo de Software con pasión por crear interfaces
+        web atractivas y funcionales. Me encanta aprender nuevas tecnologías y
+        resolver problemas creativamente. Cuando no estoy programando, disfruto
+        cuidar a mi mascota y maquillarme.
+      </p>
+      <!-- Botón JS: cambia el texto del párrafo de arriba ( -->
+      <button class="btn-texto" id="btnCambiarTexto">✏️ Leer más sobre mí</button>
+
+      <div class="habilidades-grid">
+        <div class="habilidad-card">
+          <span class="habilidad-icono">🌐</span>
+          <p>HTML5 &amp; CSS3</p>
+        </div>
+        <div class="habilidad-card">
+          <span class="habilidad-icono">⚡</span>
+          <p>JavaScript</p>
+        </div>
+        <div class="habilidad-card">
+          <span class="habilidad-icono">📱</span>
+          <p>Diseño Responsivo</p>
+        </div>
+        <div class="habilidad-card">
+          <span class="habilidad-icono">🎨</span>
+          <p>UI / UX</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROYECTOS ========== -->
+  <section id="proyectos" class="seccion seccion-oscura">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Proyectos</h2>
+      <ul class="proyectos-grid">
+        <li class="proyecto-card">
+          <div class="proyecto-badge">HTML/CSS</div>
+          <h3>Landing Page Cafetería</h3>
+          <p>Página web para una cafetería local con menú interactivo y galería de fotos.</p>
+          <a href="#" class="proyecto-link">Ver proyecto →</a>
+        </li>
+        <li class="proyecto-card">
+          <div class="proyecto-badge">JavaScript</div>
+          <h3>Calculadora Web</h3>
+          <p>Calculadora con operaciones básicas y avanzadas, diseño limpio y responsivo.</p>
+          <a href="#" class="proyecto-link">Ver proyecto →</a>
+        </li>
+        <li class="proyecto-card">
+          <div class="proyecto-badge">Flexbox</div>
+          <h3>Dashboard Admin</h3>
+          <p>Panel de administración con gráficas simuladas, tabla de usuarios y sidebar.</p>
+          <a href="#" class="proyecto-link">Ver proyecto →</a>
+        </li>
+        <li class="proyecto-card">
+          <div class="proyecto-badge">Grid</div>
+          <h3>Portafolio v1</h3>
+          <p>Primera versión de este portafolio, construido con HTML y CSS puro.</p>
+          <a href="#" class="proyecto-link">Ver proyecto →</a>
+        </li>
+        <li class="proyecto-card">
+          <div class="proyecto-badge">API</div>
+          <h3>App del Clima</h3>
+          <p>Aplicación que consume una API meteorológica y muestra el tiempo en tiempo real.</p>
+          <a href="#" class="proyecto-link">Ver proyecto →</a>
+        </li>
+        <li class="proyecto-card">
+          <div class="proyecto-badge">CSS</div>
+          <h3>Tienda Online</h3>
+          <p>Maqueta de e-commerce con catálogo de productos, carrito y vista de detalle.</p>
+          <a href="#" class="proyecto-link">Ver proyecto →</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== CONTACTO ========== -->
+  <section id="contacto" class="seccion seccion-clara">
+    <div class="contenedor contenedor-angosto">
+      <h2 class="seccion-titulo">Contacto</h2>
+      <p class="seccion-texto">¿Tienes un proyecto en mente? ¡Escríbeme!</p>
+      <form class="formulario" id="formularioContacto" action="#" method="post">
+        <div class="form-grupo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required />
+        </div>
+        <div class="form-grupo">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required />
+        </div>
+        <div class="form-grupo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primario">Enviar mensaje</button>
+        <!-- Confirmación de envío — JS la muestra al hacer submit  -->
+        <p class="form-confirmacion" id="formConfirmacion"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>© 2026 Luisa De la Rosa — Hecho con ❤️ y mucho estrés</p>
+    <nav class="footer-nav">
+      <a href="mascotas.html">🐾 Mis Mascotas</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+    </nav>
+  </footer>
+  
+  <script src="script.js"></script>
+
+</body>
+</html>

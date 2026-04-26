@@ -1,0 +1,786 @@
+
+:root {
+  /* Colores principales */
+  --color-primario:    #4f46e5;
+  --color-primario-h:  #4338ca;
+  --color-acento:      #06b6d4;
+  --color-oscuro:      #1e1b4b;
+
+  /* Fondos y textos */
+  --color-fondo:       #f8fafc;
+  --color-blanco:      #ffffff;
+  --color-texto:       #1e293b;
+  --color-texto-suave: #64748b;
+  --color-borde:       #e2e8f0;
+
+  /* Radios de borde */
+  --radio-sm: 8px;
+  --radio-md: 12px;
+  --radio-lg: 20px;
+
+  /* Sombras */
+  --sombra-sm: 0 2px 8px  rgba(79, 70, 229, 0.10);
+  --sombra-md: 0 4px 20px rgba(79, 70, 229, 0.15);
+
+  /* Tipografía base (rem = relativo al root) */
+  --fs-sm:   0.875rem;  /* 14px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-md:   1.125rem;  /* 18px */
+  --fs-lg:   1.25rem;   /* 20px */
+  --fs-xl:   1.5rem;    /* 24px */
+  --fs-2xl:  2rem;      /* 32px */
+
+  --transicion: 0.25s ease;
+}
+
+/* ============================================================
+   2. RESET
+   ============================================================ */
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul { list-style: none; }
+
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ============================================================
+   3. UTILIDADES DE LAYOUT
+   ============================================================ */
+.contenedor {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.contenedor-angosto { max-width: 680px; }
+
+/* ============================================================
+   4. HEADER
+   ============================================================ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-oscuro);
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+
+.logo-nombre {
+  color: var(--color-blanco);
+  font-weight: 600;
+  font-size: var(--fs-md);
+}
+
+/* Botón  — oculto en escritorio */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: var(--color-blanco);
+  font-size: var(--fs-lg);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radio-sm);
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ============================================================
+   5. NAVEGACIÓN
+   ============================================================ */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Agrupamos todos los estilos de enlace del nav en una regla */
+.nav a {
+  color: #c7d2fe;
+  text-decoration: none;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radio-sm);
+  font-size: var(--fs-sm);
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+.nav a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--color-blanco);
+}
+
+.nav-mascotas {
+  background-color: var(--color-primario);
+  color: var(--color-blanco) !important;
+}
+
+.nav-mascotas:hover {
+  background-color: var(--color-primario-h) !important;
+}
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  background: linear-gradient(135deg, var(--color-oscuro) 0%, #312e81 100%);
+  padding: 5rem 4rem;
+  min-height: 480px;
+}
+
+.hero-contenido { flex: 1; }
+
+.hero-saludo {
+  color: #a5b4fc;
+  font-size: var(--fs-md);
+  margin-bottom: 0.5rem;
+}
+
+/* clamp() escala la fuente entre un mínimo y un máximo — */
+.hero-nombre {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--color-blanco);
+  margin-bottom: 0.5rem;
+}
+
+.hero-rol {
+  font-size: var(--fs-lg);
+  color: var(--color-acento);
+  margin-bottom: 2rem;
+}
+
+.hero-botones {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-avatar { flex-shrink: 0; }
+
+.avatar-circulo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--sombra-md);
+}
+
+/* Hero de la página mascotas */
+.hero-mascotas {
+  justify-content: center;
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+}
+
+.hero-contenido-centrado { text-align: center; }
+
+/*  .btn-primario y .btn-secundario comparten base común. */
+.btn-primario,
+.btn-secundario,
+.btn-texto {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  border-radius: var(--radio-md);
+  font-weight: 600;
+  font-size: var(--fs-base);
+  cursor: pointer;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background-color var(--transicion), transform var(--transicion), border-color var(--transicion);
+}
+
+.btn-primario {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  border-color: var(--color-primario);
+}
+
+.btn-primario:hover {
+  background-color: var(--color-primario-h);
+  transform: translateY(-2px);
+}
+
+.btn-secundario {
+  background-color: transparent;
+  color: var(--color-blanco);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.btn-secundario:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--color-blanco);
+}
+
+/* Botón de cambio de texto en Sobre mí */
+.btn-texto {
+  background-color: transparent;
+  color: var(--color-primario);
+  border-color: var(--color-primario);
+  padding: 0.5rem 1.25rem;
+  font-size: var(--fs-sm);
+  margin-top: 1rem;
+}
+
+.btn-texto:hover {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+/* ============================================================
+   8. MENSAJE DE BIENVENIDA 
+   ============================================================ */
+.bienvenida-msg {
+  display: none;  /* JS le pone display:flex para mostrarlo */
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: linear-gradient(90deg, var(--color-primario), var(--color-acento));
+  color: var(--color-blanco);
+  padding: 1rem 2rem;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  animation: slideDown 0.35s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.bienvenida-close {
+  background: none;
+  border: none;
+  color: var(--color-blanco);
+  font-size: var(--fs-md);
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1;
+  opacity: 0.8;
+  transition: opacity var(--transicion);
+}
+
+.bienvenida-close:hover { opacity: 1; }
+
+/* ============================================================
+   9. SECCIONES GENÉRICAS
+   ============================================================ */
+.seccion { padding: 5rem 2rem; }
+
+.seccion-clara { background-color: var(--color-fondo); }
+.seccion-oscura { background-color: var(--color-oscuro); }
+
+.seccion-oscura .seccion-titulo,
+.seccion-oscura .seccion-texto { color: var(--color-blanco); }
+
+.seccion-titulo {
+  font-size: var(--fs-2xl);
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* Línea decorativa bajo títulos */
+.seccion-titulo::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background-color: var(--color-primario);
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+.seccion-oscura .seccion-titulo::after { background-color: var(--color-acento); }
+
+.seccion-texto {
+  color: var(--color-texto-suave);
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+  font-size: var(--fs-base);
+}
+
+/* Confirmación del formulario JS la rellena */
+.form-confirmacion {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-primario);
+  min-height: 1.4rem;
+}
+
+/* ============================================================
+   10. HABILIDADES
+   ============================================================ */
+.habilidades-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Tarjetas de habilidad y proyecto comparten sombra/radio  */
+.habilidad-card,
+.proyecto-card {
+  border-radius: var(--radio-md);
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+
+.habilidad-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  flex: 1 1 140px;
+  text-align: center;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.habilidad-card:hover,
+.proyecto-card:hover { transform: translateY(-4px); }
+
+.habilidad-card:hover { box-shadow: var(--sombra-md); }
+
+.habilidad-icono { font-size: 2rem; }
+
+/* ============================================================
+   11. PROYECTOS — Grid desktop: 3 columnas
+   ============================================================ */
+.proyectos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.proyecto-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.proyecto-card:hover { background-color: rgba(255, 255, 255, 0.10); }
+
+.proyecto-badge {
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  width: fit-content;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.proyecto-card h3 {
+  color: var(--color-blanco);
+  font-size: var(--fs-md);
+}
+
+.proyecto-card p {
+  color: #94a3b8;
+  font-size: var(--fs-sm);
+  flex: 1;
+}
+
+.proyecto-link {
+  color: var(--color-acento);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  transition: color var(--transicion);
+}
+
+.proyecto-link:hover { color: #67e8f9; }
+
+/* ============================================================
+   12. FORMULARIO DE CONTACTO
+   ============================================================ */
+.formulario {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-grupo label {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  color: var(--color-texto);
+}
+
+/* Agrupamos input y textarea — evitan repetición  */
+.form-grupo input,
+.form-grupo textarea {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-sm);
+  font-size: var(--fs-base);
+  font-family: inherit;
+  color: var(--color-texto);
+  background-color: var(--color-blanco);
+  resize: vertical;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ============================================================
+   13. MASCOTAS — Grid con áreas
+   ============================================================ */
+.mascotas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-areas:
+    "destacada destacada"
+    "card3 card4"
+    "card5 card6";
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* Tarjetas de mascota comparten base visual */
+.mascota-card {
+  background-color: var(--color-blanco);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--sombra-sm);
+  transition: box-shadow var(--transicion), transform var(--transicion);
+}
+
+.mascota-card:hover {
+  box-shadow: var(--sombra-md);
+  transform: translateY(-4px);
+}
+
+.mascota-destacada {
+  grid-area: destacada;
+  flex-direction: row;
+}
+
+.mascota-card:nth-child(2) { grid-area: card3; }
+.mascota-card:nth-child(3) { grid-area: card4; }
+.mascota-card:nth-child(4) { grid-area: card5; }
+.mascota-card:nth-child(5) { grid-area: card6; }
+
+.mascota-imagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  min-height: 180px;
+  flex-shrink: 0;
+}
+
+/* Colores de fondo por mascota */
+.mascota-img-luna    { background-color: #fef3c7; }
+.mascota-img-michi   { background-color: #e0e7ff; }
+.mascota-img-pico    { background-color: #dcfce7; }
+.mascota-img-burbuja { background-color: #cffafe; }
+.mascota-img-nube    { background-color: #fce7f3; }
+.mascota-img-rocky   { background-color: #d1fae5; }
+
+.mascota-destacada .mascota-imagen {
+  width: 40%;
+  min-height: 260px;
+  font-size: 7rem;
+}
+
+.mascota-info {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mascota-tipo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primario);
+}
+
+.mascota-info h3 {
+  font-size: var(--fs-xl);
+  color: var(--color-oscuro);
+}
+
+.mascota-info p {
+  color: var(--color-texto-suave);
+  font-size: var(--fs-sm);
+}
+
+/* Tags de mascota */
+.mascota-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.tag {
+  background-color: #ede9fe;
+  color: #5b21b6;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* ============================================================
+   14. GALERÍA MOSAICO 
+   ============================================================ */
+.galeria-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.galeria-item {
+  flex: 1 1 150px;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radio-md);
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 3rem;
+  cursor: pointer;
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
+.galeria-item-grande { flex: 2 1 300px; }
+
+.galeria-item p {
+  font-size: var(--fs-sm);
+  color: #94a3b8;
+}
+
+.galeria-item:hover {
+  background-color: rgba(255, 255, 255, 0.13);
+  transform: scale(1.03);
+}
+
+/* ============================================================
+   15. FOOTER
+   ============================================================ */
+.footer {
+  background-color: #0f0f1a;
+  color: #64748b;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-size: var(--fs-sm);
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-nav a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: var(--fs-sm);
+  transition: color var(--transicion);
+}
+
+.footer-nav a:hover { color: var(--color-primario); }
+
+/* ============================================================
+   16. MEDIA QUERIES — DISEÑO RESPONSIVO
+   ============================================================
+
+   Breakpoints:
+     > 1024px  → Escritorio  (layout por defecto, 3 columnas)
+     601-1024px → Tablet     (2 columnas proyectos, 3 col galería)
+     ≤ 600px   → Móvil       (1 columna, menú )
+   ============================================================ */
+
+/* ── TABLET: 601px – 1024px ─────────────────────────────── */
+@media (max-width: 1024px) {
+
+  /* Proyectos → 2 columnas en tablet */
+  .proyectos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Galería mascotas → 3 columnas en tablet */
+  .galeria-flex .galeria-item,
+  .galeria-flex .galeria-item-grande {
+    flex: 1 1 calc(33.333% - 1rem);
+  }
+
+  /* Mascotas grid → 1 columna */
+  .mascotas-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "destacada"
+      "card3"
+      "card4"
+      "card5"
+      "card6";
+  }
+
+  .mascota-destacada { flex-direction: column; }
+
+  .mascota-destacada .mascota-imagen {
+    width: 100%;
+    min-height: 200px;
+  }
+
+  .hero { padding: 4rem 2rem; }
+}
+
+/* ── MÓVIL: hasta 600px ──────────────────────────────────── */
+@media (max-width: 600px) {
+
+  /* Header: mostrar botón , ocultar nav */
+  .header {
+    flex-wrap: wrap;
+    padding: 0.85rem 1.25rem;
+    gap: 0.5rem;
+  }
+
+  .menu-toggle { display: block; }
+
+  /* Menú oculto por defecto — JS agrega .nav--abierto */
+  .nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 0.75rem;
+    gap: 0.25rem;
+  }
+
+  /* Clase añadida por JS para mostrar el menú */
+  .nav--abierto { display: flex; }
+
+  .nav a {
+    padding: 0.65rem 1rem;
+    border-radius: var(--radio-sm);
+    font-size: var(--fs-base);
+  }
+
+  /* Hero → columna, centrado */
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    min-height: auto;
+  }
+
+  .hero-botones { justify-content: center; }
+
+  .avatar-circulo {
+    width: 110px;
+    height: 110px;
+    font-size: var(--fs-xl);
+  }
+
+  /* Proyectos → 1 columna en móvil */
+  .proyectos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Galería mascotas → 2 columnas en móvil */
+  .galeria-flex .galeria-item,
+  .galeria-flex .galeria-item-grande {
+    flex: 1 1 calc(50% - 0.5rem);
+  }
+
+  /* Títulos más pequeños en móvil */
+  .seccion-titulo { font-size: var(--fs-xl); }
+
+  .seccion { padding: 3rem 1.25rem; }
+
+  .bienvenida-msg { padding: 0.85rem 1.25rem; font-size: 0.8rem; }
+}
